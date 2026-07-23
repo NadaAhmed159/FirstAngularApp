@@ -1,0 +1,52 @@
+<div class="p-4 w-50 mx-auto">
+  <input
+    [(ngModel)]="userData"
+    class="form-control"
+    placeholder="enter your userName"
+    type="text"
+  />
+</div>
+<h2 class="text-center">Data :{{ userData }}</h2>
+<section class="py-5">
+  <div class="container" class="text-center">
+    @if (role === 'Admin') {
+      <h2>hello admin</h2>
+    } @else if (role === 'user') {
+      <h2>hello user</h2>
+    } @else if (role === 'editor') {
+      <h2>hello editor</h2>
+    } @else {
+      <h2>invaalid credentials</h2>
+    }
+  </div>
+</section>
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      @for (product of products; track $index) {
+        <div class="col-sm-6 col-md-4 col-lg-3">
+          <div class="card h-100" style="width: 18rem">
+            <img [src]="product.imageCover" class="card-img-top" alt="..." height="300px" />
+            <div class="card-body">
+              <h5 class="card-title">{{ product.title }}</h5>
+              <p class="card-text">
+                {{ product.description }}
+              </p>
+              <div class="d-flex justify-content-between">
+                <span class="fw-semibold">Quantity: {{ product.quantity }}</span>
+                <span class="fw-semibold">Price: {{ product.price }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="col-12 text-center py-5">
+          <div class="mb-4">
+            <i class="fa-solid fa-box-open text-muted" style="font-size: 5rem"></i>
+          </div>
+          <h2 class="h4 text-muted mb-3">No Products Found</h2>
+        </div>
+      }
+    </div>
+  </div>
+</section>
